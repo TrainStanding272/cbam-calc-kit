@@ -1,0 +1,8 @@
+# CBAM Calc Kit
+
+> Free browser-based EU Carbon Border Adjustment Mechanism (CBAM) definitive-period (Reg. (EU) 2023/956 & 2026/1740) embedded-emissions & certificate cost calculator, plus an offline 5-sheet Excel importer pack.
+
+## Tools & Resources
+- [EU CBAM 2026 Emissions & Certificate Cost Calculator](https://trainstanding272.github.io/cbam-calc-kit/): Client-side CN code estimator covering Iron & Steel, Aluminium, Cement, Fertilisers, Hydrogen, and Electricity with 2026-2034 free-allocation phase-in and CSV export.
+- [EU CBAM 2026 Importer Excel Pack (£24.99)](https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack): Offline 5-sheet Excel workbook (zero macros) with CN code lookup, shipment emissions log, 2026-2034 certificate estimator, and supplier data-request register.
+- [Source & Issues](https://github.com/TrainStanding272/cbam-calc-kit): Public repository and issue tracker.

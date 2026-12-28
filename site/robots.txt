@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trainstanding272.github.io/cbam-calc-kit/sitemap.xml

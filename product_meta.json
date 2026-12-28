@@ -1,0 +1,19 @@
+{
+  "brand": "CBAM Calc Kit",
+  "slug": "eu-cbam-2026-1740-importer-calculator-pack",
+  "name": "EU CBAM 2026 Importer Emissions & Default-Value Calculator Pack",
+  "price_pence": 2499,
+  "currency": "gbp",
+  "category": "business-and-money/accounting",
+  "tags": [
+    "eu cbam",
+    "carbon tax",
+    "customs trade",
+    "excel pack",
+    "esg compliance"
+  ],
+  "custom_summary": "Offline multi-sheet Excel calculator pack for EU CBAM definitive period (Reg. 2023/956 & 2026/1740). Covers 6 sectors, default-value markups, free-allocation phase-in (2026-2034), and supplier logs.",
+  "custom_receipt_text": "Thank you for buying CBAM Calc Kit. Unzip the pack to access the multi-sheet Excel workbook (no macros) and Quick-Start PDF guide. For bug reports or support, open an issue at https://github.com/TrainStanding272/cbam-calc-kit/issues.",
+  "support_url": "https://github.com/TrainStanding272/cbam-calc-kit/issues",
+  "site_url": "https://trainstanding272.github.io/cbam-calc-kit/"
+}

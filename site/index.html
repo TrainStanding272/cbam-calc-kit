@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit</title>
+  <meta name="description" content="Free client-side EU CBAM definitive-period calculator (Reg. (EU) 2023/956 and 2026/1740). Estimate embedded emissions, default-value markups, free-allocation phase-in, and certificate liability with CSV export.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://trainstanding272.github.io/cbam-calc-kit/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EU CBAM 2026 Emissions & Certificate Cost Calculator",
+    "url": "https://trainstanding272.github.io/cbam-calc-kit/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+    "description": "Free browser-only EU CBAM definitive-period importer embedded-emissions and default-value certificate calculator."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-badge">CBAM</span>
+        <span>CBAM Calc Kit</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#phasein">2026-2034 Schedule</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get Excel Pack (£24.99)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">EU CBAM Definitive Period | Reg. (EU) 2023/956 &amp; 2026/1740</span>
+      <h1>EU CBAM Importer Embedded-Emissions &amp; Certificate Cost Calculator</h1>
+      <p class="lead">Estimate 2026-2034 CBAM certificate liability across Iron &amp; Steel, Aluminium, Cement, Fertilisers, Hydrogen, and Electricity. Compare supplier actual emissions against EU default-value markups and export a clean CSV in seconds.</p>
+      <div class="meta-strip">
+        <span><strong>6</strong> CBAM Sectors</span>
+        <span><strong>2026-2034</strong> Free-Allocation Schedule</span>
+        <span><strong>0</strong> Backend Uploads or PII</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="calculator" class="section">
+    <div class="container calc-grid">
+      <div class="card">
+        <h2>Shipment &amp; Emissions Inputs</h2>
+        <p class="sub">Select a CN code preset to load indicative default emission intensities and EU ETS benchmarks, or enter your supplier's verified values.</p>
+        <div class="preset-row" aria-label="Sector presets">
+          <button type="button" class="preset-btn is-active" data-cn="7208 51 20" data-qty="250" data-mode="default">250t Steel (Default)</button>
+          <button type="button" class="preset-btn" data-cn="7601 10 00" data-qty="120" data-mode="actual">120t Aluminium (Actual)</button>
+          <button type="button" class="preset-btn" data-cn="2523 10 00" data-qty="500" data-mode="default">500t Clinker</button>
+          <button type="button" class="preset-btn" data-cn="3102 10 10" data-qty="180" data-mode="default">180t Urea</button>
+        </div>
+
+        <form id="cbam-form" class="form-grid" onsubmit="return false;">
+          <div class="field">
+            <label for="cnCode">CBAM Sector &amp; CN Code</label>
+            <select id="cnCode" name="cnCode"></select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="quantity">Imported Quantity (<span id="unit-badge">tonnes</span>)</label>
+              <input id="quantity" name="quantity" type="number" min="0" step="1" value="250">
+            </div>
+            <div class="field">
+              <label for="reportingYear">Definitive Reporting Year</label>
+              <select id="reportingYear" name="reportingYear">
+                <option value="2026" selected>2026 (2.5% CBAM / 97.5% Free Alloc)</option>
+                <option value="2027">2027 (5.0% CBAM / 95.0% Free Alloc)</option>
+                <option value="2028">2028 (10.0% CBAM / 90.0% Free Alloc)</option>
+                <option value="2029">2029 (22.5% CBAM / 77.5% Free Alloc)</option>
+                <option value="2030">2030 (48.5% CBAM / 51.5% Free Alloc)</option>
+                <option value="2031">2031 (61.0% CBAM / 39.0% Free Alloc)</option>
+                <option value="2032">2032 (73.5% CBAM / 26.5% Free Alloc)</option>
+                <option value="2033">2033 (86.0% CBAM / 14.0% Free Alloc)</option>
+                <option value="2034">2034 (100.0% CBAM / 0.0% Free Alloc)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="dataMode">Emissions Data Basis</label>
+              <select id="dataMode" name="dataMode">
+                <option value="default" selected>EU Default Values (Reg. 2026/1740)</option>
+                <option value="actual">Supplier Verified Actual Data</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="etsPriceEur">EU ETS Carbon Price (EUR/tCO2e)</label>
+              <input id="etsPriceEur" name="etsPriceEur" type="number" min="0" step="1" value="75">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="directIntensity">Direct Specific Emissions (tCO2e/unit)</label>
+              <input id="directIntensity" name="directIntensity" type="number" min="0" step="0.01" value="2.08">
+            </div>
+            <div class="field">
+              <label for="indirectIntensity">Indirect Specific Emissions (tCO2e/unit)</label>
+              <input id="indirectIntensity" name="indirectIntensity" type="number" min="0" step="0.01" value="0.32">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="etsBenchmark">EU ETS Benchmark (tCO2e/unit)</label>
+              <input id="etsBenchmark" name="etsBenchmark" type="number" min="0" step="0.001" value="1.44">
+            </div>
+            <div class="field">
+              <label for="originCarbonPriceEur">Origin Carbon Price Paid (EUR/tCO2e)</label>
+              <input id="originCarbonPriceEur" name="originCarbonPriceEur" type="number" min="0" step="1" value="0">
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input id="applyDefaultMarkup" name="applyDefaultMarkup" type="checkbox" checked>
+            <span>Apply Reg. 2026/1740 default-value markup (+10% in 2026, +20% in 2027, +30% from 2028)</span>
+          </label>
+          <label class="check-row">
+            <input id="includeIndirect" name="includeIndirect" type="checkbox">
+            <span>Include indirect emissions (required for Cement &amp; Fertilisers)</span>
+          </label>
+        </form>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <div class="kpi-box">
+          <div class="kpi-label">Net Estimated CBAM Certificate Liability</div>
+          <div class="kpi-value" id="out-net-eur">€16,575.00</div>
+          <div class="kpi-sub" id="out-net-sub">221.00 CBAM certificates (€66.30 per t)</div>
+        </div>
+
+        <div id="out-banner" class="status-banner is-warn">Default-value markup (+10%) adds €3,900.00 extra cost vs supplier verified emissions.</div>
+
+        <div class="metrics-list">
+          <div class="metric-row"><span>Total embedded emissions</span><span class="metric-val" id="out-embedded">572.00 tCO2e</span></div>
+          <div class="metric-row"><span>Effective intensity (with markup)</span><span class="metric-val" id="out-intensity">2.288 tCO2e/t (+10% markup)</span></div>
+          <div class="metric-row"><span>Free-allocation deduction</span><span class="metric-val" id="out-free-alloc">1.404 tCO2e/t (97.5% free)</span></div>
+          <div class="metric-row"><span>Chargeable intensity per unit</span><span class="metric-val" id="out-chargeable">0.884 tCO2e/t</span></div>
+          <div class="metric-row"><span>CBAM certificates required</span><span class="metric-val" id="out-certs">221.00 certificates</span></div>
+          <div class="metric-row"><span>Gross certificate cost</span><span class="metric-val" id="out-gross-eur">€16,575.00</span></div>
+          <div class="metric-row"><span>Origin carbon price credit</span><span class="metric-val" id="out-credit-eur">-€0.00</span></div>
+          <div class="metric-row"><span>Markup cost avoidable via verified data</span><span class="metric-val" id="out-supplier-saving">€3,900.00</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="export-csv-btn" class="btn btn-secondary">Export Estimate CSV</button>
+        </div>
+
+        <div class="cta-card">
+          <h3>Need multi-shipment tracking and supplier data logs?</h3>
+          <p>Download the offline 5-sheet Excel workbook (zero macros): CN code lookup, shipment emissions log, 2026-2034 certificate liability estimator, supplier request register, and Quick-Start PDF.</p>
+          <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get the EU CBAM 2026 Excel Pack (£24.99)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="phasein" class="section">
+    <div class="container card">
+      <h2>2026-2034 Free-Allocation Phase-Out &amp; CBAM Cost Projection</h2>
+      <p class="sub">As EU ETS free allowances phase out under Regulation (EU) 2023/956 Article 31, chargeable emissions per tonne rise toward 100% by 2034.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th class="num">CBAM Factor</th>
+              <th class="num">Free Allocation</th>
+              <th class="num">Default Markup</th>
+              <th class="num">Certificates</th>
+              <th class="num">Est. Net Liability</th>
+            </tr>
+          </thead>
+          <tbody id="phasein-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <h2>Key Rules &amp; Planning Notes</h2>
+      <div class="faq-grid">
+        <article class="card">
+          <h3>Actual Emissions vs Default Values</h3>
+          <p>Under Implementing Regulation (EU) 2026/1740, relying on EU default values rather than verified installation data adds a progressive markup (+10% in 2026, +20% in 2027, +30% from 2028).</p>
+        </article>
+        <article class="card">
+          <h3>50-Tonne De Minimis Threshold</h3>
+          <p>Regulation (EU) 2025/2083 introduced a 50-tonne cumulative annual mass threshold across iron/steel, aluminium, cement, and fertilisers. Hydrogen and electricity imports remain covered regardless of mass.</p>
+        </article>
+        <article class="card">
+          <h3>Origin Carbon Price Credit</h3>
+          <p>Article 9 allows importers to deduct a carbon price effectively paid in the country of origin (net of any export rebate or free-allocation subsidy) when supported by verified documentation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Disclaimer:</strong> Informational cost-modelling tool only; not legal, customs, or tax advice. Always verify official CN codes, default values, and reporting obligations against EUR-Lex Regulation (EU) 2023/956 and Implementing Regulation (EU) 2026/1740.</p>
+      <p>100% client-side in your browser. Zero tracking, zero accounts, zero PII. <a href="https://github.com/TrainStanding272/cbam-calc-kit/issues" target="_blank" rel="noopener noreferrer">Report an issue on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
