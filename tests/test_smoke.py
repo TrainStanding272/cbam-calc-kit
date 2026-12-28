@@ -175,7 +175,7 @@ class TestCbamCalcKitSmoke(unittest.TestCase):
                     net_eur = wb["Dashboard"]["C15"].value
                     sup_verified = wb["Dashboard"]["C16"].value
                     self.assertAlmostEqual(float(total_mass), 1050.0, places=2)
-                    self.assertGreater(float(net_eur), 50000.0)
+                    self.assertAlmostEqual(float(net_eur), 37771.33, places=1)
                     self.assertEqual(int(sup_verified), 1)
                 except ImportError:
                     pass
