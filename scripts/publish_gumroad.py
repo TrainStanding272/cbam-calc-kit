@@ -133,6 +133,11 @@ class GumroadClient:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="Publish or stage CBAM Calc Kit on Gumroad")
+    ap.add_argument("--draft-only", action="store_true", help="Create/update as unpublished draft without enabling")
+    args = ap.parse_args()
+
     token = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip().strip('"').strip("'")
     if token.lower().startswith("bearer "):
         token = token[7:].strip()
@@ -212,10 +217,14 @@ def main() -> None:
             client.request("POST", f"/products/{pid}/covers", [("signed_blob_id", client.upload_direct_image(cp))])
         client.request("POST", f"/products/{pid}/thumbnail", [("signed_blob_id", client.upload_direct_image(thumb_path))])
 
-    client.request("PUT", f"/products/{pid}/enable")
+    if args.draft_only:
+        client.request("PUT", f"/products/{pid}/disable")
+    else:
+        client.request("PUT", f"/products/{pid}/enable")
     final = client.request("GET", f"/products/{pid}")["product"]
 
-    assert final.get("published") is True, "Product failed to publish"
+    if not args.draft_only:
+        assert final.get("published") is True, "Product failed to publish"
     assert int(final.get("price", -1)) == int(meta["price_pence"]), f"Price mismatch: {final.get('price')}"
     assert final.get("currency") == meta["currency"], f"Currency mismatch: {final.get('currency')}"
     assert len(final.get("files", [])) >= 1, "No downloadable file attached"
@@ -225,9 +234,10 @@ def main() -> None:
     assert "\u2014" not in (final.get("custom_summary") or ""), "Em-dash found in live summary"
 
     print(json.dumps({
-        "status": "LIVE PASS",
+        "status": "DRAFT STAGED" if args.draft_only else "LIVE PASS",
         "id": pid,
         "slug": slug,
+        "published": bool(final.get("published")),
         "name": final.get("name"),
         "price_pence": final.get("price"),
         "currency": final.get("currency"),
