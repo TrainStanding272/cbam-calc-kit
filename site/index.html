@@ -7,17 +7,74 @@
   <meta name="description" content="Free client-side EU CBAM definitive-period calculator (Reg. (EU) 2023/956 and 2026/1740). Estimate embedded emissions, default-value markups, free-allocation phase-in, and certificate liability with CSV export.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://trainstanding272.github.io/cbam-calc-kit/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CBAM Calc Kit">
+  <meta property="og:title" content="EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit">
+  <meta property="og:description" content="Free client-side EU CBAM definitive-period calculator (Reg. (EU) 2023/956 and 2026/1740). Estimate embedded emissions, default-value markups, free-allocation phase-in, and certificate liability with CSV export.">
+  <meta property="og:url" content="https://trainstanding272.github.io/cbam-calc-kit/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit">
+  <meta name="twitter:description" content="Free browser-only EU CBAM definitive-period importer embedded-emissions and certificate cost calculator with CSV export.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     "name": "EU CBAM 2026 Emissions & Certificate Cost Calculator",
     "url": "https://trainstanding272.github.io/cbam-calc-kit/",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
+    "operatingSystem": "Any (Web Browser)",
+    "isAccessibleForFree": true,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-    "description": "Free browser-only EU CBAM definitive-period importer embedded-emissions and default-value certificate calculator."
+    "description": "Free browser-only EU CBAM definitive-period importer embedded-emissions and default-value certificate calculator covering Reg. (EU) 2023/956 and 2026/1740."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which sectors does the EU CBAM 2026 definitive period cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator covers all six EU CBAM sectors: Iron and Steel, Aluminium, Cement, Fertilisers, Hydrogen, and Electricity under Regulation (EU) 2023/956 and Implementing Regulation (EU) 2026/1740."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the EU CBAM 50-tonne de minimis threshold?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under Regulation (EU) 2025/2083, importers whose cumulative mass of covered CBAM goods (excluding electricity and hydrogen) stays at or below 50 tonnes per calendar year benefit from the de minimis exemption check built into the calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the 2026 to 2034 free-allocation phase-in schedule work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The CBAM factor rises from 2.5% in 2026 through 2034 when it reaches 100%, phasing out EU ETS free allocation benchmarks and increasing certificate liability over time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between verified actual emissions and EU default values?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using verified supplier actual embedded emissions avoids EU default-value phase-in markups (2026 to 2028+) and typically lowers total certificate cost compared with defaulting to reference values."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator upload supplier shipment data to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All calculations and CSV exports run locally in your web browser with zero backend storage and zero personal data collection."
+        }
+      }
+    ]
   }
   </script>
 </head>
