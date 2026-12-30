@@ -29,6 +29,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Inject optional isolated analytics (no-op if unset)
+        env:
+          GOATCOUNTER_URL: ${{ vars.GOATCOUNTER_URL }}
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+        run: python3 scripts/inject_analytics.py site/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
