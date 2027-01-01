@@ -1,6 +1,6 @@
 # CBAM Calc Kit
 
-Free browser-based EU Carbon Border Adjustment Mechanism (CBAM) definitive-period cost calculator and offline Excel importer pack built around **Regulation (EU) 2023/956** and **Implementing Regulation (EU) 2026/1740**.
+Convert bulky EU 2026/1740 CBAM PDF annexes into instant shipment cost estimates. Compare EU default values (+10% 2026 mark-up) vs verified actual installation emissions in your browser or an offline Excel workbook (£24.99).
 
 - **Free Web Calculator:** https://trainstanding272.github.io/cbam-calc-kit/
 - **Importer Excel Pack (£24.99 one-off):** https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack

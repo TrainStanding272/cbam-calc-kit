@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit</title>
-  <meta name="description" content="Free client-side EU CBAM definitive-period calculator (Reg. (EU) 2023/956 and 2026/1740). Estimate embedded emissions, default-value markups, free-allocation phase-in, and certificate liability with CSV export.">
+  <title>EU CBAM 2026/1740 Default Values Excel &amp; Embedded Emissions Calculator (Annex I &amp; IV Mark-Ups) | CBAM Calc Kit</title>
+  <meta name="description" content="Convert bulky EU 2026/1740 CBAM PDF annexes into instant shipment cost estimates. Compare EU default values (+10% 2026 mark-up rising to 30%) vs verified actual installation emissions in your browser or offline Excel workbook (£24.99).">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://trainstanding272.github.io/cbam-calc-kit/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CBAM Calc Kit">
-  <meta property="og:title" content="EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit">
-  <meta property="og:description" content="Free client-side EU CBAM definitive-period calculator (Reg. (EU) 2023/956 and 2026/1740). Estimate embedded emissions, default-value markups, free-allocation phase-in, and certificate liability with CSV export.">
+  <meta property="og:title" content="EU CBAM 2026/1740 Default Values Excel &amp; Embedded Emissions Calculator (Annex I &amp; IV Mark-Ups)">
+  <meta property="og:description" content="Convert bulky EU 2026/1740 CBAM PDF annexes into instant shipment cost estimates. Compare EU default values (+10% 2026 mark-up) vs verified actual installation emissions.">
   <meta property="og:url" content="https://trainstanding272.github.io/cbam-calc-kit/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU CBAM 2026 Emissions &amp; Certificate Cost Calculator | CBAM Calc Kit">
-  <meta name="twitter:description" content="Free browser-only EU CBAM definitive-period importer embedded-emissions and certificate cost calculator with CSV export.">
+  <meta name="twitter:title" content="EU CBAM 2026/1740 Default Values Excel &amp; Embedded Emissions Calculator">
+  <meta name="twitter:description" content="Compare EU CBAM 2026/1740 default values (+10% 2026 mark-up) vs verified actual installation emissions with CSV export.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "EU CBAM 2026 Emissions & Certificate Cost Calculator",
+    "name": "EU CBAM 2026/1740 Default Values Excel & Embedded Emissions Calculator (Annex I & IV Mark-Ups)",
     "url": "https://trainstanding272.github.io/cbam-calc-kit/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any (Web Browser)",
     "isAccessibleForFree": true,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-    "description": "Free browser-only EU CBAM definitive-period importer embedded-emissions and default-value certificate calculator covering Reg. (EU) 2023/956 and 2026/1740."
+    "description": "Free browser-only EU CBAM definitive-period importer embedded-emissions and default-value mark-up calculator covering Reg. (EU) 2023/956 and 2026/1740."
   }
   </script>
   <script type="application/ld+json">
@@ -34,6 +34,14 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do the 2026/1740 corrected EU CBAM default values include the 10% to 30% mark-up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Regulation (EU) 2026/1740 publishes base default emission values in PDF annexes by 10-digit TARIC code without pre-baked mark-ups. You must add the 10% 2026 mark-up (rising to 20% in 2027 and 30% by 2028) and apply the 2.5% free-allocation phase-in. Our £24.99 Excel Annex I/IV workbook automates every mark-up and phase-in formula offline."
+        }
+      },
       {
         "@type": "Question",
         "name": "Which sectors does the EU CBAM 2026 definitive period cover?",
@@ -60,14 +68,6 @@
       },
       {
         "@type": "Question",
-        "name": "What is the difference between verified actual emissions and EU default values?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Using verified supplier actual embedded emissions avoids EU default-value phase-in markups (2026 to 2028+) and typically lowers total certificate cost compared with defaulting to reference values."
-        }
-      },
-      {
-        "@type": "Question",
         "name": "Does this calculator upload supplier shipment data to a server?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -89,7 +89,7 @@
         <a href="#calculator">Calculator</a>
         <a href="#phasein">2026-2034 Schedule</a>
         <a href="#faq">FAQ</a>
-        <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get Excel Pack (£24.99)</a>
+        <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get Excel Annex I/IV Pack (£24.99)</a>
       </nav>
     </div>
   </header>
@@ -97,8 +97,8 @@
   <section class="hero">
     <div class="container">
       <span class="eyebrow">EU CBAM Definitive Period | Reg. (EU) 2023/956 &amp; 2026/1740</span>
-      <h1>EU CBAM Importer Embedded-Emissions &amp; Certificate Cost Calculator</h1>
-      <p class="lead">Estimate 2026-2034 CBAM certificate liability across Iron &amp; Steel, Aluminium, Cement, Fertilisers, Hydrogen, and Electricity. Compare supplier actual emissions against EU default-value markups and export a clean CSV in seconds.</p>
+      <h1>EU CBAM 2026/1740 Default Values &amp; Embedded Emissions Calculator</h1>
+      <p class="lead">Convert bulky EU 2026/1740 CBAM PDF annexes into instant shipment cost estimates. Compare EU default values (+10% 2026 mark-up rising to 30% by 2028) against verified actual installation emissions and export a clean CSV in seconds.</p>
       <div class="meta-strip">
         <span><strong>6</strong> CBAM Sectors</span>
         <span><strong>2026-2034</strong> Free-Allocation Schedule</span>
@@ -218,9 +218,9 @@
         </div>
 
         <div class="cta-card">
-          <h3>Need multi-shipment tracking and supplier data logs?</h3>
-          <p>Download the offline 5-sheet Excel workbook (zero macros): CN code lookup, shipment emissions log, 2026-2034 certificate liability estimator, supplier request register, and Quick-Start PDF.</p>
-          <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get the EU CBAM 2026 Excel Pack (£24.99)</a>
+          <h3>Convert EU 2026/1740 PDF annexes into instant shipment estimates</h3>
+          <p>Download the offline 5-sheet Excel Annex I/IV workbook (£24.99, zero macros): 10-digit TARIC &amp; CN lookup, shipment emissions log, 10% to 30% default mark-up toggles, 2.5% free-allocation phase-in, supplier request register, and Quick-Start PDF.</p>
+          <a class="btn btn-primary" href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=web_tool&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">Get Excel Annex I/IV Workbook (£24.99)</a>
         </div>
       </div>
     </div>
@@ -250,8 +250,12 @@
 
   <section id="faq" class="section">
     <div class="container">
-      <h2>Key Rules &amp; Planning Notes</h2>
+      <h2>Key Rules &amp; Frequently Asked Questions</h2>
       <div class="faq-grid">
+        <article class="card">
+          <h3>Do the 2026/1740 corrected EU CBAM default values include the 10% to 30% mark-up?</h3>
+          <p>No. Regulation (EU) 2026/1740 publishes base default values in PDF tables alongside 10-digit TARIC codes without pre-baked mark-ups. Importers must apply the +10% 2026 mark-up (rising to +30% by 2028) and the 2.5% free-allocation phase-in, all built into the <a href="https://gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack?utm_source=github_pages&amp;utm_medium=faq&amp;utm_campaign=cbam_calc_kit_mvp" target="_blank" rel="noopener noreferrer">£24.99 Excel Annex I/IV workbook</a>.</p>
+        </article>
         <article class="card">
           <h3>Actual Emissions vs Default Values</h3>
           <p>Under Implementing Regulation (EU) 2026/1740, relying on EU default values rather than verified installation data adds a progressive markup (+10% in 2026, +20% in 2027, +30% from 2028).</p>
