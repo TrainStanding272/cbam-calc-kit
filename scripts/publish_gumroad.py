@@ -17,9 +17,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 API_BASE = "https://api.gumroad.com/v2"
 
 DESCRIPTION_HTML = (
-    "<p>Offline 5-sheet Excel calculator pack and Quick-Start PDF guide for EU Carbon Border "
-    "Adjustment Mechanism (CBAM) definitive-period cost planning under Regulation (EU) 2023/956 "
-    "and Implementing Regulation (EU) 2026/1740.</p>"
+    "<p><strong>Convert bulky EU 2026/1740 CBAM PDF annexes into instant shipment cost estimates.</strong> "
+    "Compare EU default values (+10% 2026 mark-up rising to +30% by 2028) vs verified actual "
+    "installation emissions in an offline 5-sheet Excel workbook (&pound;24.99) built around "
+    "Regulation (EU) 2023/956 and Implementing Regulation (EU) 2026/1740.</p>"
     "<h3>What Is Included</h3>"
     "<ul>"
     "<li><strong>Dashboard:</strong> Set Reporting Year (2026-2034), EU ETS carbon price, and "
