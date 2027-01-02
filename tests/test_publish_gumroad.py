@@ -43,6 +43,16 @@ class PublishGumroadAndParityTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
+        env = {k: v for k, v in __import__("os").environ.items() if k != "GUMROAD_ACCESS_TOKEN"}
+        dry = subprocess.run(
+            ["python3", str(REPO_ROOT / "scripts" / "publish_gumroad.py"), "--dry-run"],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+        self.assertEqual(json.loads(dry.stdout)["status"], "DRY_RUN_OK")
 
     @unittest.skipUnless(shutil.which("node") is not None, "node not available")
     def test_site_app_js_statutory_cbam_parity(self) -> None:

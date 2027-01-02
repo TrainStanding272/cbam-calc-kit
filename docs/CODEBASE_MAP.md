@@ -11,7 +11,7 @@
 | `docs` | 1 | `DISTRIBUTION_COPY.md` |
 | `scripts` | 7 | `build_pack.py`, `check_quiet.sh`, `ci_pre_triage.py`, `generate_codebase_map.py`, `indexnow_ping.py`, `inject_analytics.py`, +1 more |
 | `site` | 7 | `4e9a2b7c8d1f43a59c6e0b1d2f4a8e3c.txt`, `app.js`, `index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`, +1 more |
-| `tests` | 5 | `test_ci_pre_triage.py`, `test_isolation_and_copy.py`, `test_publish_gumroad.py`, `test_site_and_seo.py`, `test_smoke.py` |
+| `tests` | 6 | `test_app_js_behaviour.py`, `test_ci_pre_triage.py`, `test_isolation_and_copy.py`, `test_publish_gumroad.py`, `test_site_and_seo.py`, `test_smoke.py` |
 
 ## Python Modules & Scripts
 
@@ -22,10 +22,11 @@
 | `scripts/generate_codebase_map.py` | 576 | `read_text_safe` (L69), `escape_md` (L77), `collect_repo_files` (L82), `detect_repo_title` (L131), `group_directories` (L148), `analyze_python` (L169), `analyze_javascript` (L248), `analyze_shell` (L273), `analyze_workflow` (L290), `build_verification_commands` (L338), +4 more | `--check`, `--output`, `--root` |
 | `scripts/indexnow_ping.py` | 43 | `main` (L18) | — |
 | `scripts/inject_analytics.py` | 48 | `main` (L12) | — |
-| `scripts/publish_gumroad.py` | 258 | `class GumroadClient` (L44), `main` (L136) | `--draft-only` |
+| `scripts/publish_gumroad.py` | 271 | `class GumroadClient` (L44), `main` (L136) | `--draft-only`, `--dry-run` |
+| `tests/test_app_js_behaviour.py` | 59 | `class CbamAppJsBehaviourTests` (L15, 2 tests) | — |
 | `tests/test_ci_pre_triage.py` | 58 | `class TestCiPreTriage` (L16, 3 tests) | — |
 | `tests/test_isolation_and_copy.py` | 57 | `class TestIsolationAndCopy` (L24, 2 tests) | — |
-| `tests/test_publish_gumroad.py` | 64 | `class PublishGumroadAndParityTests` (L14, 3 tests) | — |
+| `tests/test_publish_gumroad.py` | 74 | `class PublishGumroadAndParityTests` (L14, 3 tests) | — |
 | `tests/test_site_and_seo.py` | 48 | `class TestSiteAndSeo` (L13, 5 tests) | — |
 | `tests/test_smoke.py` | 185 | `class TestCbamCalcKitSmoke` (L37, 5 tests) | — |
 

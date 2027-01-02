@@ -137,13 +137,8 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Publish or stage CBAM Calc Kit on Gumroad")
     ap.add_argument("--draft-only", action="store_true", help="Create/update as unpublished draft without enabling")
+    ap.add_argument("--dry-run", action="store_true", help="Validate product_meta.json without token or network calls")
     args = ap.parse_args()
-
-    token = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip().strip('"').strip("'")
-    if token.lower().startswith("bearer "):
-        token = token[7:].strip()
-    if not token:
-        raise RuntimeError("GUMROAD_ACCESS_TOKEN is not set")
 
     meta = json.loads((REPO_ROOT / "product_meta.json").read_text(encoding="utf-8"))
     for field in ("name", "custom_summary", "custom_receipt_text"):
@@ -153,6 +148,24 @@ def main() -> None:
     for tag in meta["tags"]:
         if len(tag) > 19:
             raise ValueError(f"Tag exceeds 19 chars: {tag}")
+    if int(meta.get("price_pence") or 0) <= 0:
+        raise ValueError("price_pence must be positive")
+
+    if args.dry_run:
+        print(json.dumps({
+            "status": "DRY_RUN_OK",
+            "slug": meta.get("slug"),
+            "name": meta["name"],
+            "price_pence": int(meta["price_pence"]),
+            "tags": meta["tags"],
+        }))
+        return
+
+    token = os.environ.get("GUMROAD_ACCESS_TOKEN", "").strip().strip('"').strip("'")
+    if token.lower().startswith("bearer "):
+        token = token[7:].strip()
+    if not token:
+        raise RuntimeError("GUMROAD_ACCESS_TOKEN is not set")
 
     dist_dir = REPO_ROOT / "dist"
     zip_path = dist_dir / "eu-cbam-2026-1740-importer-calculator-pack-v1.0.zip"
