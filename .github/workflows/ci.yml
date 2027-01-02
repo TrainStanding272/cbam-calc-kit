@@ -30,8 +30,10 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends libreoffice-calc fonts-dejavu-core
           python3 -m pip install --quiet pillow openpyxl
 
-      - name: Verify Codebase Map Freshness
-        run: python3 scripts/generate_codebase_map.py --check
+      - name: Verify Codebase Map Freshness and JS Syntax
+        run: |
+          python3 scripts/generate_codebase_map.py --check
+          node --check site/app.js
 
       - name: Run Deterministic Smoke Tests
         run: |
@@ -45,5 +47,5 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           if [ -f /tmp/ci_smoke.log ]; then
-            python3 scripts/ci_pre_triage.py --log-file /tmp/ci_smoke.log --lite --skip-if-no-key || true
+            python3 scripts/ci_pre_triage.py --log-file /tmp/ci_smoke.log --deterministic-first --lite --skip-if-no-key || true
           fi

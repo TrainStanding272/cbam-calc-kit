@@ -11,7 +11,7 @@
 | `docs` | 1 | `DISTRIBUTION_COPY.md` |
 | `scripts` | 7 | `build_pack.py`, `check_quiet.sh`, `ci_pre_triage.py`, `generate_codebase_map.py`, `indexnow_ping.py`, `inject_analytics.py`, +1 more |
 | `site` | 7 | `4e9a2b7c8d1f43a59c6e0b1d2f4a8e3c.txt`, `app.js`, `index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`, +1 more |
-| `tests` | 4 | `test_ci_pre_triage.py`, `test_isolation_and_copy.py`, `test_site_and_seo.py`, `test_smoke.py` |
+| `tests` | 5 | `test_ci_pre_triage.py`, `test_isolation_and_copy.py`, `test_publish_gumroad.py`, `test_site_and_seo.py`, `test_smoke.py` |
 
 ## Python Modules & Scripts
 
@@ -25,6 +25,7 @@
 | `scripts/publish_gumroad.py` | 258 | `class GumroadClient` (L44), `main` (L136) | `--draft-only` |
 | `tests/test_ci_pre_triage.py` | 58 | `class TestCiPreTriage` (L16, 3 tests) | — |
 | `tests/test_isolation_and_copy.py` | 57 | `class TestIsolationAndCopy` (L24, 2 tests) | — |
+| `tests/test_publish_gumroad.py` | 64 | `class PublishGumroadAndParityTests` (L14, 3 tests) | — |
 | `tests/test_site_and_seo.py` | 48 | `class TestSiteAndSeo` (L13, 5 tests) | — |
 | `tests/test_smoke.py` | 185 | `class TestCbamCalcKitSmoke` (L37, 5 tests) | — |
 
