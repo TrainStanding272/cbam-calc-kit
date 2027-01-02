@@ -1,0 +1,20 @@
+# HANDOFF.md (Template — copy to git-ignored HANDOFF.md)
+
+## Goal
+<One-line task objective>
+
+## Current State
+- Branch / commit: `<branch> @ <sha>`
+- Completed: <bullet list>
+- Untracked / WIP: <paths or none>
+
+## Exact Next Steps
+1. <next concrete action>
+
+## Verification Commands
+```bash
+<minimal command piped through | tail -n 25>
+```
+
+## Blockers / Decisions Needed
+- <none or concise blocker>

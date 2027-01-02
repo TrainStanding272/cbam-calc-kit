@@ -30,6 +30,9 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends libreoffice-calc fonts-dejavu-core
           python3 -m pip install --quiet pillow openpyxl
 
+      - name: Verify Codebase Map Freshness
+        run: python3 scripts/generate_codebase_map.py --check
+
       - name: Run Deterministic Smoke Tests
         run: |
           set -o pipefail
