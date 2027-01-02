@@ -2,7 +2,6 @@
 
 - **Target:** PR to `https://github.com/awesomelistsio/awesome-sustainability`
 - **Site URL:** `https://trainstanding272.github.io/cbam-calc-kit/`
-- **Gumroad SKU:** `https://ukfinancetemplates1.gumroad.com/l/eu-cbam-2026-1740-importer-calculator-pack`
 - **Support:** `https://github.com/TrainStanding272/cbam-calc-kit/issues`
 
 ## Locked Blurb
